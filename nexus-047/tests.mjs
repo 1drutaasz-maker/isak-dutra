@@ -1,0 +1,24 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import vm from "node:vm";
+const read=p=>readFileSync(new URL(p,import.meta.url),"utf8");
+const context={window:{}}; vm.runInNewContext(read("campaign.js"),context);
+const {phases,finalHash}=context.window.NEXUS;
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+function digest(s){let h=2166136261;for(const c of norm(s))h=Math.imul(h^c.charCodeAt(0),16777619);return(h>>>0).toString(16).padStart(8,"0")}
+assert.equal(phases.length,15);
+assert.equal(new Set(phases.map(p=>p.position)).size,15);
+phases.forEach((p,i)=>{assert.equal(p.id,i+1);assert.equal(p.hints.length,3);assert.ok(p.hashes.length);assert.ok(p.hashes.every(x=>/^[a-f0-9]{8}$/.test(x)))});
+assert.equal(digest([...phases].sort((a,b)=>a.position-b.position).map(p=>p.word).join(" ")),finalHash);
+const caesar=(s,n)=>s.replace(/[a-z]/gi,c=>String.fromCharCode((c.toLowerCase().charCodeAt(0)-97+n+26)%26+97));
+assert.ok(phases[1].hashes.includes(digest(caesar(phases[1].code,-3))));
+assert.ok(phases[2].hashes.includes(digest(caesar(phases[2].code,13))));
+const encoded=read("arquivo/047/index.html").match(/<pre>([^<]+)<\/pre>/)[1];
+assert.ok(phases[3].hashes.includes(digest(Buffer.from(encoded,"base64").toString("utf8"))));
+const reversed=read("terminal/origem.txt").match(/[A-F0-9]{2} [A-F0-9]{2} [A-F0-9]{2}/)[0].split("").reverse().join("").replace(/ /g,"");
+assert.ok(phases[10].hashes.includes(digest(Buffer.from(reversed,"hex").toString("utf8"))));
+const app=read("app.js");new vm.Script(app);
+const qr=app.match(/const qrRows=`([01\n]+)`/)[1].split("\n");
+assert.equal(qr.length,25);assert.ok(qr.every(row=>row.length===25));
+assert.ok(read("index.html").includes('src="app.js"'));
+console.log("NEXUS: campanha, 45 dicas, fragmentos, cifras, rotas e sintaxe verificados.");
