@@ -25,7 +25,7 @@ Testes: `pytest -q`
 
 ### Decisões técnicas
 - 11 atributos derivados de valores passados (lags, médias, volatilidade e dia da semana).
-- Holdout cronológico de 20% para reduzir vazamento temporal; comparação com baseline "último dia".
+- Holdout cronológico de aproximadamente 20%; avaliação de um passo com histórico observado e baseline do último dia. Essa métrica não mede diretamente o erro de previsão recursiva de vários dias.
 - Re-treino no histórico integral e previsão recursiva, sem olhar vendas futuras.
 - Faixas de previsão **heurísticas**, não intervalos de confiança calibrados.
 - Recomendação baseada na demanda estimada durante o lead time + estoque de segurança.
@@ -34,4 +34,4 @@ Testes: `pytest -q`
 ### Limites
 Protótipo para portfólio, **não implantado em produção**, sem autenticação, banco, integração ERP ou MLOps. Resultados dependem da qualidade e quantidade dos dados. Sem garantia de ganho sobre baseline ou de acurácia futura.
 
-Código produzido com assistência de IA para estudo e revisão; leia, teste e saiba explicar antes de usar em entrevista.
+Consulte o [escopo do portfólio](../README.md#escopo-e-autoria).

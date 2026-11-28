@@ -1,35 +1,21 @@
 # StudyHub
 
-Gerenciador de tarefas de estudo — projeto demonstrativo de portfólio.
+Organização de atividades por matéria e situação.
 
-## Funcionalidades
+## Executar
 
-Cadastre uma atividade e matéria, avance de pendente para concluída e acompanhe o progresso.
+Abra `index.html` no navegador ou sirva o diretório com `python -m http.server 8000`.
 
-## Como executar
+## Código
 
-Abra [index.html](./index.html) em um navegador moderno. Não requer instalação ou backend.
+- `index.html`: estrutura e formulários.
+- `styles.css`: apresentação responsiva.
+- `app.js`: validação, regras de negócio, eventos e persistência com localStorage.
 
-## Tecnologias
+## Teste manual
 
-- HTML5 semântico
-- CSS3 responsivo
-- JavaScript moderno (DOM, eventos e localStorage)
+Cadastre duas atividades, conclua uma e confirme que o resumo indica 1 de 2 concluídas. Recarregue a página e confirme a persistência. Teste exclusão e limpeza dos registros.
 
-## Regra principal
+## Limites
 
-Progresso = atividades concluídas / total.
-
-## Limitações
-
-O estado das tarefas fica somente neste navegador.
-
-## Próximas melhorias
-
-- Testes automatizados
-- Acessibilidade e refinamento da experiência do usuário
-- Exportação/importação de dados
-
-## Autoria
-
-Projeto demonstrativo produzido para o portfólio de Isak Dutra com auxílio de IA; recomenda-se revisar e personalizar o código antes de apresentá-lo em processos seletivos.
+Não sincroniza atividades entre dispositivos. Consulte o [escopo do portfólio](../../README.md#escopo-e-autoria).

@@ -1,35 +1,21 @@
 # FinanceFlow
 
-Controle de orçamento pessoal — projeto demonstrativo de portfólio.
+Controle de receitas, despesas e saldo.
 
-## Funcionalidades
+## Executar
 
-Cadastre receitas e despesas, acompanhe saldo, entradas e saídas e exclua registros.
+Abra `index.html` no navegador ou sirva o diretório com `python -m http.server 8000`.
 
-## Como executar
+## Código
 
-Abra [index.html](./index.html) em um navegador moderno. Não requer instalação ou backend.
+- `index.html`: estrutura e formulários.
+- `styles.css`: apresentação responsiva.
+- `app.js`: validação, regras de negócio, eventos e persistência com localStorage.
 
-## Tecnologias
+## Teste manual
 
-- HTML5 semântico
-- CSS3 responsivo
-- JavaScript moderno (DOM, eventos e localStorage)
+Insira uma receita de R$ 100 e uma despesa de R$ 30. O saldo deve ser R$ 70. Recarregue a página e confirme a persistência. Teste exclusão e limpeza dos registros.
 
-## Regra principal
+## Limites
 
-Saldo = soma das receitas − soma das despesas.
-
-## Limitações
-
-Valores de exemplo são armazenados apenas no localStorage. Não conecta a contas bancárias.
-
-## Próximas melhorias
-
-- Testes automatizados
-- Acessibilidade e refinamento da experiência do usuário
-- Exportação/importação de dados
-
-## Autoria
-
-Projeto demonstrativo produzido para o portfólio de Isak Dutra com auxílio de IA; recomenda-se revisar e personalizar o código antes de apresentá-lo em processos seletivos.
+Não integra contas bancárias. Consulte o [escopo do portfólio](../../README.md#escopo-e-autoria).

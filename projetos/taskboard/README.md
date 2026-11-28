@@ -1,35 +1,21 @@
 # TaskBoard
 
-Quadro Kanban simplificado — projeto demonstrativo de portfólio.
+Lista de tarefas com responsável e fluxo de três estados.
 
-## Funcionalidades
+## Executar
 
-Crie tarefas, defina responsável e avance entre A fazer, Em andamento e Concluído.
+Abra `index.html` no navegador ou sirva o diretório com `python -m http.server 8000`.
 
-## Como executar
+## Código
 
-Abra [index.html](./index.html) em um navegador moderno. Não requer instalação ou backend.
+- `index.html`: estrutura e formulários.
+- `styles.css`: apresentação responsiva.
+- `app.js`: validação, regras de negócio, eventos e persistência com localStorage.
 
-## Tecnologias
+## Teste manual
 
-- HTML5 semântico
-- CSS3 responsivo
-- JavaScript moderno (DOM, eventos e localStorage)
+Cadastre uma tarefa e avance de A fazer para Em andamento e Concluído. Recarregue a página e confirme a persistência. Teste exclusão e limpeza dos registros.
 
-## Regra principal
+## Limites
 
-Cada clique em Avançar etapa percorre as três colunas de status.
-
-## Limitações
-
-Os dados são locais; não há sincronização entre usuários.
-
-## Próximas melhorias
-
-- Testes automatizados
-- Acessibilidade e refinamento da experiência do usuário
-- Exportação/importação de dados
-
-## Autoria
-
-Projeto demonstrativo produzido para o portfólio de Isak Dutra com auxílio de IA; recomenda-se revisar e personalizar o código antes de apresentá-lo em processos seletivos.
+Não é um quadro colaborativo; os dados ficam neste navegador. Consulte o [escopo do portfólio](../../README.md#escopo-e-autoria).

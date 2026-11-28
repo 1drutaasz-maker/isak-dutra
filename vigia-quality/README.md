@@ -44,4 +44,4 @@ CSV no mesmo formato disponível para importar no painel.
 
 O resultado depende da qualidade da referência, sensibilidade e contexto do processo. Variáveis e faixas são didáticas; não refletem critérios legais fixos. A taxa de contaminação é um parâmetro do algoritmo, não taxa real de defeitos. Faltam autenticação, banco, avaliação com rótulos reais, validação por especialista e observabilidade para produção.
 
-Dados padrão são fictícios. Projeto produzido com assistência de IA para estudo e portfólio.
+Dados padrão são fictícios. Consulte o [escopo do portfólio](../README.md#escopo-e-autoria).

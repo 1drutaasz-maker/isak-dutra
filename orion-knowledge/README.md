@@ -40,4 +40,4 @@ Para geração opcional, configure `OPENAI_API_KEY` no ambiente do processo serv
 ## Limitações e segurança
 Protótipo **não pronto para produção**: faltam autenticação, isolamento por empresa, controle de acesso, avaliação rigorosa de relevância, embeddings semânticos, defesa aprofundada contra prompt injection, limitação de requisições, observabilidade e ingestão de PDF. O índice de busca é reconstruído a cada pergunta e não é indicado para grande escala. Não envie informações confidenciais a provedores externos sem autorização e medidas de proteção. Respostas devem ser verificadas por humanos antes de decisões relevantes.
 
-Projeto produzido com assistência de IA para estudo. Revise, teste e saiba explicar antes de apresentar em entrevistas.
+Consulte o [escopo do portfólio](../README.md#escopo-e-autoria).
