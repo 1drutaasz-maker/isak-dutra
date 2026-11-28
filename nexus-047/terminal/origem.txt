@@ -1,0 +1,3 @@
+<!-- K-47: O espelho não altera a mensagem. Apenas a ordem em que ela é observada.
+F4 34 54
+-->
