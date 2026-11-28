@@ -1,4 +1,4 @@
-name: AI projects - tests
+name: Portfolio checks
 on:
   push:
     branches: [main]
@@ -47,3 +47,18 @@ jobs:
       - name: VIGIA tests
         working-directory: vigia-quality
         run: python -m pytest -q
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Web application checks
+        run: node projetos/tests.mjs
+      - name: NEXUS campaign checks
+        working-directory: nexus-047
+        run: |
+          node --check app.js
+          node tests.mjs
